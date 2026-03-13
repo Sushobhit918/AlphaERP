@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Page</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            /* font-family: Arial, sans-serif; */
+            font-family: "Poppins", sans-serif;
+            display: flex;
+            height: 100vh;
+            justify-content: flex-end;
+            align-items: center;
+        }
+      
+
+        .container {
+            display: flex;
+            width: 800px;
+            height: 100%;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            background-color: lightgray;
+        }
+
+        .container2 {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            background-color: rgb(31, 0, 40);
+            background-size: cover;
+            background-position: center;
+        }
+
+        .container2 img {
+            width: 100%;
+            height: 100%;
+            /* object-fit: cover; */
+        }
+
+        .container2 #line1 {
+            font-size: 36px; 
+            font-weight: bolder;
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -80%);
+            color: aliceblue;
+            background-color: rgba(0, 0, 0, 0.452);
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+
+        .container2 #line2 {
+            font-size: 36px; 
+            font-weight: bolder;
+            position: absolute;
+            top: 50%; 
+            left: 50%;
+            transform: translate(-50%, -80%);
+            color: aliceblue;
+            background-color: rgba(0, 0, 0, 0.452);
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+
+        .form-container {
+            width: 100%;
+            padding: 60px;
+            align-self: center;
+            box-sizing: border-box;
+        }
+
+        .form-container h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .form-container input[type="text"], 
+        .form-container input[type="email"], 
+        .form-container input[type="password"] {
+            width: 420px;
+            padding: 10px;
+            margin: 10px 0;
+            /* border: 2px solid #0c0b0b; */
+            border: none;
+            border-radius: 5px;
+            box-sizing: border-box;
+            background: none;
+            box-shadow: 0px 3px 10px 0px;
+        }
+
+        .form-container input[type="submit"] {
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .form-container input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+
+        .form-container p {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container2">
+    <img src="./assets/Register_Background.png" alt="Background Image">
+    <div id="line1">New to Alpha-ERP?</div>
+    <div id="line2">Register to become a member.</div>
+</div>
+
+<div class="container">
+    <div class="form-container">
+        <h2>Register</h2>
+        <form id="registerForm">
+            <input type="text" id="name" placeholder="Full Name" required>
+            <input type="email" id="email" placeholder="Email Address" required>
+            <input type="password" id="password" placeholder="Password" required>
+            <br>
+            <br>
+            <input type="submit" value="Register">
+        </form>
+        <p>Already have an account? <a href="./signin.html">Sign in</a>.</p>
+        <hr>
+        <p>By creating an account you agree to our <a href="./assets/terms.txt">Terms&Conditions</a>.</p>
+    </div>
+</div>
+
+<script>
+    document.getElementById('registerForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+
+        if (name && email && password) {
+            alert('Registration successful!');
+            window.open("./signin.html", "_blank");
+        } else {
+            alert('Please fill out all fields.');
+        }
+    });
+</script>
+
+</body>
+</html>
